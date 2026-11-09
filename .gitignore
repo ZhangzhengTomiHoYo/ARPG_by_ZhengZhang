@@ -1,0 +1,23 @@
+# Unreal generated files
+.vs/
+.idea/
+**/Binaries/
+**/Intermediate/
+/Saved/
+/DerivedDataCache/
+/Backup/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+UpgradeLog*.htm
+# Local editor data
+/Content/Developers/
+/Content/Collections/
+# Credentials
+.env
+.env.*
+*.pem
+*.key
