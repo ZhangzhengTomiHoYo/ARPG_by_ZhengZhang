@@ -8,6 +8,8 @@
 
 class USpringArmComponent;
 class UCameraComponent;
+class UDataAsset_InputConfig;
+struct FInputActionValue;
 /**
  * 
  */
@@ -20,6 +22,7 @@ public:
 	AWarriorHeroCharacter();
 
 protected:                                                             // 受保护成员：本类和派生类能访问，类外部不可见，重写生命周期函数常用它
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void BeginPlay() override;                                 // virtual 虚函数重写；override 让编译器检查是否真的覆盖了基类方法，签名写错会直接报错
 
 private:
@@ -31,4 +34,14 @@ private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
 #pragma endregion
+
+#pragma region Inputs
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "CharacterData", meta = (AllowPrivateAccess = "true"))
+	UDataAsset_InputConfig* InputConfigDataAsset;
+
+	void Input_Move(const FInputActionValue& InputActionValue);
+
+#pragma endregion
+
 };
