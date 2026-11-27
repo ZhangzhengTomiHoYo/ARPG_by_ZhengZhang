@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "DataAsstes/Input/DataAsset_InputConfig.h"
+#include "DataAssets/Input/DataAsset_InputConfig.h"
 
 UInputAction* UDataAsset_InputConfig::FindNativeInputActionByTag(const FGameplayTag& InInputTag) const
 {
