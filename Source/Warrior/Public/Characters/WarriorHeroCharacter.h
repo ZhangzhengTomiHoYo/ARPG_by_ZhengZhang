@@ -22,6 +22,10 @@ public:
 	AWarriorHeroCharacter();
 
 protected:                                                             // 受保护成员：本类和派生类能访问，类外部不可见，重写生命周期函数常用它
+	//~ Begin APawn Interface.
+	virtual void PossessedBy(AController* NewController) override;
+	//~ End APawn Interface
+
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	virtual void BeginPlay() override;                                 // virtual 虚函数重写；override 让编译器检查是否真的覆盖了基类方法，签名写错会直接报错
 
