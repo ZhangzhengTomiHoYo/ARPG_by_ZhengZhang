@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "WarriorWeaponBase.generated.h"
 
+class UBoxComponent;
+
 UCLASS()
 class WARRIOR_API AWarriorWeaponBase : public AActor
 {
@@ -15,5 +17,15 @@ public:
 	// Sets default values for this actor's properties
 	AWarriorWeaponBase();
 
+
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
+	UStaticMeshComponent* WeaponMesh;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
+	UBoxComponent* WeaponCollisionBox; // Åö×²Ìå
+
+public:
+	FORCEINLINE UBoxComponent* GetWeaponCollisionBox() const { return WeaponCollisionBox; }
 
 };
